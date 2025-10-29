@@ -1,0 +1,18 @@
+#version 460 core
+out vec4 FragColor;
+in vec2 TexCoord;
+uniform sampler2D screenTexture;
+uniform bool grayscale;
+
+void main()
+{
+    vec3 color = texture(screenTexture, TexCoord).rgb;
+
+    if (grayscale)
+    {
+        float gray = dot(color, vec3(0.299, 0.587, 0.114));
+        color = vec3(gray);
+    }
+
+    FragColor = vec4(color, 1.0);
+}
